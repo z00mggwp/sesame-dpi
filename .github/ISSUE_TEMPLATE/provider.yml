@@ -1,0 +1,12 @@
+name: Result from a provider
+description: What works or does not work where you are
+body:
+  - type: input
+    attributes: {label: Country and provider}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Site}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What the test page shows, description: "Or the output of: SesameDPI --test SITE"}
+    validations: {required: true}

@@ -1,0 +1,8 @@
+name: Something is wrong
+description: A bug in the program
+body:
+  - type: textarea
+    attributes: {label: What did you do and what happened?}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Version of SesameDPI and of Windows}

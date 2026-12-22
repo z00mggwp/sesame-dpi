@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File build.ps1 -Tests
+      - run: build\tests.exe
+      - name: Over the real internet
+        run: build\tests.exe --online
+      - name: With Windows, Edge and a sudden end
+        run: powershell -ExecutionPolicy Bypass -File tests\real.ps1
+      - name: Draw the window
+        run: Start-Process build\SesameDPI.exe '--pictures','build\pictures' -Wait
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SesameDPI-${{ matrix.os }}
+          path: |
+            build/SesameDPI.exe
+            build/pictures
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SesameDPI-windows-latest
+      - run: |
+          sha256sum SesameDPI.exe | tee SesameDPI.exe.sha256
+          gh release create "$GITHUB_REF_NAME" SesameDPI.exe SesameDPI.exe.sha256 --repo "$GITHUB_REPOSITORY" --title "SesameDPI ${GITHUB_REF_NAME#v}" \
+            --notes "Download \`SesameDPI.exe\` and start it. Nothing has to be installed, and no administrator is needed. See [CHANGELOG](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md)."
+        env:
+          GH_TOKEN: ${{ github.token }}

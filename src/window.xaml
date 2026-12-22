@@ -1,0 +1,174 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="SesameDPI" Width="980" Height="680" MinWidth="820" MinHeight="600" Background="#17151A" Foreground="#F1ECE4"
+        FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Panel" Color="#211E26"/>
+    <SolidColorBrush x:Key="Line" Color="#3A3444"/>
+    <SolidColorBrush x:Key="Muted" Color="#AEA6B8"/>
+    <SolidColorBrush x:Key="Gold" Color="#F2B84B"/>
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Rectangle Margin="-3" RadiusX="9" RadiusY="9" Stroke="#F2B84B" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#F1ECE4"/><Setter Property="Background" Value="#2E2935"/><Setter Property="Padding" Value="14,8"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.82"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.45"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Main" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#F2B84B"/><Setter Property="Foreground" Value="#1D160A"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+    <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Padding" Value="11,5"/><Setter Property="Margin" Value="0,0,6,6"/><Setter Property="FontSize" Value="13"/></Style>
+    <Style x:Key="Bare" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="8,4"/><Setter Property="Foreground" Value="#AEA6B8"/></Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#AEA6B8"/><Setter Property="FontSize" Value="15"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Margin" Value="0,2"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="Transparent" CornerRadius="7" Padding="14,10"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F1ECE4"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#322C3B"/><Setter Property="Foreground" Value="#F1ECE4"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Option" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="#F1ECE4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Margin" Value="0,0,6,6"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="#2E2935" CornerRadius="7" Padding="14,8"><ContentPresenter HorizontalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#3A3444"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="Background" Value="#F2B84B"/><Setter Property="Foreground" Value="#1D160A"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#F1ECE4"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Margin" Value="0,5"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <DockPanel Background="Transparent"><Border x:Name="t" Width="38" Height="22" CornerRadius="11" Background="#3A3444" VerticalAlignment="Center"><Ellipse x:Name="k" Width="16" Height="16" Fill="#AEA6B8" HorizontalAlignment="Left" Margin="3,0"/></Border><ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/></DockPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Background" Value="#F2B84B"/><Setter TargetName="k" Property="Fill" Value="#1D160A"/><Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="#F1ECE4"/><Setter Property="CaretBrush" Value="#F2B84B"/><Setter Property="Background" Value="#17151A"/><Setter Property="Padding" Value="9,7"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="#574F64" BorderThickness="1" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#F2B84B"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#4A4356" CornerRadius="3" Margin="3,0,1,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ListBox">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="#F1ECE4"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ListBoxItem"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border BorderBrush="#2E2935" BorderThickness="0,0,0,1" Padding="0,7"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="H1" TargetType="TextBlock"><Setter Property="FontSize" Value="26"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style x:Key="H2" TargetType="TextBlock"><Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,8"/></Style>
+    <Style x:Key="Hint" TargetType="TextBlock"><Setter Property="Foreground" Value="#AEA6B8"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="LineHeight" Value="20"/></Style>
+    <DataTemplate x:Key="Name">
+      <DockPanel><Button DockPanel.Dock="Right" Style="{StaticResource Bare}" Content="{{remove}}" Tag="{Binding}" FontSize="12.5"/><TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="Row">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="2.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.6*"/><ColumnDefinition Width="80"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Host}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+        <TextBlock Grid.Column="1" Text="{Binding App}" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+        <TextBlock Grid.Column="2" Text="{Binding What}" Foreground="{Binding Color}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
+        <TextBlock Grid.Column="3" Text="{Binding Size}" Foreground="{StaticResource Muted}" TextAlignment="Right"/>
+      </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="Finding">
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition/><ColumnDefinition Width="90"/></Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Name}"/><TextBlock Grid.Column="1" Text="{Binding What}" Foreground="{Binding Color}" FontWeight="SemiBold"/><TextBlock Grid.Column="2" Text="{Binding Time}" Foreground="{StaticResource Muted}" TextAlignment="Right"/>
+      </Grid>
+    </DataTemplate>
+  </Window.Resources>
+  <Grid x:Name="Root" Background="#17151A">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <DockPanel Background="#1D1A21">
+      <TextBlock DockPanel.Dock="Top" Text="SesameDPI" FontSize="19" FontWeight="SemiBold" Margin="28,26,0,20"/>
+      <TextBlock x:Name="Version" DockPanel.Dock="Bottom" Style="{StaticResource Hint}" FontSize="12" Margin="28,0,0,18"/>
+      <StackPanel Margin="14,0">
+        <RadioButton x:Name="NavHome" Style="{StaticResource Nav}" GroupName="nav" Content="{{home}}" IsChecked="True"/>
+        <RadioButton x:Name="NavChoose" Style="{StaticResource Nav}" GroupName="nav" Content="{{choose}}"/>
+        <RadioButton x:Name="NavTest" Style="{StaticResource Nav}" GroupName="nav" Content="{{test}}"/>
+        <RadioButton x:Name="NavSettings" Style="{StaticResource Nav}" GroupName="nav" Content="{{settings}}"/>
+      </StackPanel>
+    </DockPanel>
+
+    <DockPanel x:Name="Home" Grid.Column="1" Margin="34,28,30,18">
+      <Grid DockPanel.Dock="Top">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Button x:Name="Gate" Width="186" Height="216" HorizontalAlignment="Left" Background="Transparent" Padding="0" AutomationProperties.Name="{{open}}">
+          <Viewbox><Canvas Width="186" Height="216">
+            <Path Data="M0,216 L0,96 C0,34 38,0 93,0 C148,0 186,34 186,96 L186,216 Z" Fill="#3B3440"/>
+            <Path Data="M9,216 L9,98 C9,42 42,9 93,9 C144,9 177,42 177,98 L177,216 Z" Fill="#4A414F"/>
+            <Path Data="M9,150 L26,146 M160,146 L177,150 M20,66 L34,76 M166,66 L152,76 M66,14 L71,30 M120,14 L115,30" Stroke="#2E2834" StrokeThickness="3"/>
+            <Canvas><Canvas.Clip><PathGeometry Figures="M26,216 L26,100 C26,52 52,27 93,27 C134,27 160,52 160,100 L160,216 Z"/></Canvas.Clip>
+              <Rectangle Width="186" Height="216"><Rectangle.Fill><RadialGradientBrush Center="0.5,0.62" GradientOrigin="0.5,0.62" RadiusX="0.62" RadiusY="0.7"><GradientStop Color="#FFF3CF" Offset="0"/><GradientStop Color="#F7C65E" Offset="0.45"/><GradientStop Color="#A8641C" Offset="1"/></RadialGradientBrush></Rectangle.Fill></Rectangle>
+              <Path Data="M26,216 L60,186 L78,194 L96,178 L118,192 L132,184 L160,216 Z" Fill="#7A4412"/>
+              <Path Data="M50,216 L72,198 L92,206 L112,196 L140,216 Z" Fill="#4F2A0B"/>
+              <Canvas x:Name="Left" Width="67" Height="216" Canvas.Left="26" RenderTransformOrigin="0,0.5"><Canvas.RenderTransform><ScaleTransform/></Canvas.RenderTransform>
+                <Rectangle Width="67" Height="216" Fill="#5D5265"/><Path Data="M12,216 L12,70 M34,216 L34,40 M56,216 L56,28" Stroke="#4C4254" StrokeThickness="3"/><Rectangle Width="67" Height="9" Canvas.Top="104" Fill="#3B3340"/><Rectangle Width="67" Height="9" Canvas.Top="176" Fill="#3B3340"/><Ellipse Width="15" Height="15" Canvas.Left="45" Canvas.Top="134" Stroke="#F2B84B" StrokeThickness="3.5"/></Canvas>
+              <Canvas x:Name="Right" Width="67" Height="216" Canvas.Left="93" RenderTransformOrigin="1,0.5"><Canvas.RenderTransform><ScaleTransform/></Canvas.RenderTransform>
+                <Rectangle Width="67" Height="216" Fill="#554A5C"/><Path Data="M12,216 L12,28 M34,216 L34,40 M56,216 L56,70" Stroke="#463C4D" StrokeThickness="3"/><Rectangle Width="67" Height="9" Canvas.Top="104" Fill="#362E3B"/><Rectangle Width="67" Height="9" Canvas.Top="176" Fill="#362E3B"/><Ellipse Width="15" Height="15" Canvas.Left="7" Canvas.Top="134" Stroke="#F2B84B" StrokeThickness="3.5"/></Canvas>
+            </Canvas>
+          </Canvas></Viewbox>
+        </Button>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
+          <TextBlock x:Name="State" Style="{StaticResource H1}"/>
+          <TextBlock x:Name="StateHint" Style="{StaticResource Hint}" Margin="0,6,0,16" MinHeight="40"/>
+          <WrapPanel><RadioButton x:Name="ModeAll" GroupName="mode" Style="{StaticResource Option}" Content="{{everything}}"/><RadioButton x:Name="ModeChosen" GroupName="mode" Style="{StaticResource Option}" Content="{{onlyChosen}}"/></WrapPanel>
+          <TextBlock x:Name="Numbers" Style="{StaticResource Hint}" Margin="0,10,0,0"/>
+        </StackPanel>
+      </Grid>
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource H2}" Text="{{connections}}" Margin="0,22,0,4"/>
+      <Grid><TextBlock x:Name="Empty" Style="{StaticResource Hint}" Text="{{noConnections}}" Margin="0,8"/><ListBox x:Name="Rows" ItemTemplate="{StaticResource Row}"/></Grid>
+    </DockPanel>
+
+    <DockPanel x:Name="Choose" Grid.Column="1" Margin="34,28,30,18" Visibility="Collapsed">
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource H1}" Text="{{choose}}"/>
+      <WrapPanel DockPanel.Dock="Top" Margin="0,14,0,4"><RadioButton x:Name="ListChosen" GroupName="list" Style="{StaticResource Option}" Content="{{chosen}}" IsChecked="True"/><RadioButton x:Name="ListExceptions" GroupName="list" Style="{StaticResource Option}" Content="{{exceptions}}"/></WrapPanel>
+      <TextBlock x:Name="ListHint" DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="0,0,0,16" MinHeight="40"/>
+      <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0"><Button x:Name="StartApp" DockPanel.Dock="Right" Content="{{startWith}}" VerticalAlignment="Center"/><TextBlock Style="{StaticResource Hint}" Text="{{startWithHint}}" VerticalAlignment="Center" Margin="0,0,16,0"/></DockPanel>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="28"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource H2}" Text="{{sites}}"/>
+          <DockPanel DockPanel.Dock="Top"><Button x:Name="AddSite" DockPanel.Dock="Right" Content="{{add}}" Margin="8,0,0,0"/><TextBox x:Name="SiteBox" AutomationProperties.Name="{{sites}}"/></DockPanel>
+          <TextBlock x:Name="SiteError" DockPanel.Dock="Top" Foreground="#F09488" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+          <TextBlock x:Name="PacksTitle" DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{{packs}}" Margin="0,12,0,6"/>
+          <WrapPanel x:Name="PackChips" DockPanel.Dock="Top"/>
+          <ListBox x:Name="SiteList" ItemTemplate="{StaticResource Name}" Margin="0,8,0,0"/>
+        </DockPanel>
+        <DockPanel Grid.Column="2">
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource H2}" Text="{{apps}}"/>
+          <DockPanel DockPanel.Dock="Top"><Button x:Name="Browse" DockPanel.Dock="Right" Content="{{browse}}" Margin="8,0,0,0"/><Button x:Name="AddAppButton" DockPanel.Dock="Right" Content="{{add}}" Margin="8,0,0,0"/><TextBox x:Name="AppBox" AutomationProperties.Name="{{apps}}"/></DockPanel>
+          <TextBlock x:Name="AppError" DockPanel.Dock="Top" Foreground="#F09488" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed"/>
+          <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{{openNow}}" Margin="0,12,0,6"/>
+          <ScrollViewer DockPanel.Dock="Top" MaxHeight="106" VerticalScrollBarVisibility="Auto"><WrapPanel x:Name="AppChips"/></ScrollViewer>
+          <ListBox x:Name="AppList" ItemTemplate="{StaticResource Name}" Margin="0,8,0,0"/>
+        </DockPanel>
+      </Grid>
+    </DockPanel>
+
+    <DockPanel x:Name="Test" Grid.Column="1" Margin="34,28,30,18" Visibility="Collapsed">
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource H1}" Text="{{test}}"/>
+      <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Text="{{testHint}}" Margin="0,6,0,16"/>
+      <DockPanel DockPanel.Dock="Top"><Button x:Name="TestButton" DockPanel.Dock="Right" Style="{StaticResource Main}" Content="{{start}}" Margin="8,0,0,0" MinWidth="110"/><TextBox x:Name="TestBox" Text="discord.com" AutomationProperties.Name="{{test}}"/></DockPanel>
+      <TextBlock x:Name="Summary" DockPanel.Dock="Top" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,18,0,8" AutomationProperties.LiveSetting="Polite"/>
+      <ListBox x:Name="Findings" ItemTemplate="{StaticResource Finding}"/>
+    </DockPanel>
+
+    <ScrollViewer x:Name="SettingsPage" Grid.Column="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"><StackPanel Margin="34,28,30,24">
+      <TextBlock Style="{StaticResource H1}" Text="{{settings}}"/>
+      <TextBlock Style="{StaticResource H2}" Text="{{method}}" Margin="0,20,0,8"/>
+      <WrapPanel x:Name="MethodOptions"/>
+      <TextBlock Style="{StaticResource Hint}" Text="{{methodHint}}" Margin="0,2,0,6"/>
+      <Button x:Name="Forget" HorizontalAlignment="Left"/>
+      <TextBlock Style="{StaticResource H2}" Text="{{dns}}" Margin="0,24,0,8"/>
+      <WrapPanel x:Name="DnsOptions"/>
+      <CheckBox x:Name="DnsFallback" Content="{{dnsFallback}}"/>
+      <TextBlock Style="{StaticResource H2}" Text="{{windows}}" Margin="0,24,0,8"/>
+      <CheckBox x:Name="SetProxy" Content="{{setProxy}}"/>
+      <CheckBox x:Name="AutostartBox" Content="{{autostart}}"/>
+      <DockPanel Margin="0,8,0,0" HorizontalAlignment="Left"><TextBlock Text="{{port}}" VerticalAlignment="Center" Margin="0,0,12,0"/><TextBox x:Name="PortBox" Width="90" AutomationProperties.Name="{{port}}"/></DockPanel>
+      <TextBlock Style="{StaticResource H2}" Text="{{language}}" Margin="0,24,0,8"/>
+      <WrapPanel><RadioButton x:Name="English" GroupName="language" Style="{StaticResource Option}" Content="English"/><RadioButton x:Name="Turkish" GroupName="language" Style="{StaticResource Option}" Content="Türkçe"/></WrapPanel>
+      <TextBlock Style="{StaticResource H2}" Text="{{limits}}" Margin="0,24,0,4"/>
+      <TextBlock Style="{StaticResource Hint}" Text="{{limitsText}}" MaxWidth="640" HorizontalAlignment="Left"/>
+    </StackPanel></ScrollViewer>
+  </Grid>
+</Window>
