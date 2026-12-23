@@ -22,6 +22,13 @@ GoodbyeDPI and zapret are great, but they need a driver, a console window and a 
 |---|---|
 | ![Two lists, one for sites and one for apps](docs/choose.png) | ![Every method with its result](docs/test.png) |
 
+With [Scoop](https://scoop.sh):
+
+```
+scoop bucket add z00 https://github.com/z00mggwp/scoop-bucket
+scoop install z00/sesame-dpi
+```
+
 ## Use
 
 1. Download [`SesameDPI.exe`](https://github.com/z00mggwp/sesame-dpi/releases/latest/download/SesameDPI.exe) and start it. The file is not signed, so Windows may ask: *More info*, then *Run anyway*.
