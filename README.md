@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # SesameDPI
 
 [![CI](https://github.com/z00mggwp/sesame-dpi/actions/workflows/ci.yml/badge.svg)](https://github.com/z00mggwp/sesame-dpi/actions/workflows/ci.yml)
